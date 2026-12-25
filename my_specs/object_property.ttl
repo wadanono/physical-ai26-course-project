@@ -1,0 +1,71 @@
+# Object Properties axis for cutlery arrangement: utensils named ("fork") or described by colour ("pink object").
+#
+# The phrases are the evaluation's. The evaluation uses both forms equally often, so each needs at
+# least 40 episodes. ACT and Diffusion Policy do not read the task text, so this axis documents the
+# dataset; it is not expected to change their success rate.
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+# The Object Properties axis. Each block below adds one color reference requirement to it.
+spec:object_property_axis a cp:ObjectPropertyAxis .
+
+# --- BEGIN OBJECT ---
+spec:object_property_axis cp:hasRequirement spec:fork_reference_requirement .
+
+spec:fork_reference_requirement a cp:ColorReferenceRequirement ;
+    cp:hasTaskObject spec:fork_reference_object ;
+    cp:hasReference spec:fork_by_name , spec:fork_by_color ;
+
+    # Minimum number of episodes per reference (each reference below needs at
+    # least this many to be "seen"). Whole number, e.g. 10. To give one
+    # reference its own minimum, add cp:minEpisodesPerReference to it.
+    cp:minEpisodesPerReference 40 .
+
+spec:fork_reference_object a cp:TaskObject ;
+    # Must match the task configuration's object_references key and the
+    # dataset column object_color.fork.
+    cp:name "fork" .
+
+# The phrase the task text uses when it refers to the object by its name
+# (already filled in from the evaluation file; leave it unchanged):
+# object_references["fork"]["name"] in the task configuration.
+spec:fork_by_name a cp:NameReference ;
+    cp:phrase "fork" .
+
+# The phrase the task text uses when it refers to the object by its color
+# (already filled in from the evaluation file; leave it unchanged):
+# object_references["fork"]["color"] in the task configuration.
+spec:fork_by_color a cp:ColorReference ;
+    cp:phrase "pink object" .
+# --- END OBJECT ---
+
+# --- BEGIN OBJECT ---
+spec:object_property_axis cp:hasRequirement spec:knife_reference_requirement .
+
+spec:knife_reference_requirement a cp:ColorReferenceRequirement ;
+    cp:hasTaskObject spec:knife_reference_object ;
+    cp:hasReference spec:knife_by_name , spec:knife_by_color ;
+
+    # Minimum number of episodes per reference (each reference below needs at
+    # least this many to be "seen"). Whole number, e.g. 10. To give one
+    # reference its own minimum, add cp:minEpisodesPerReference to it.
+    cp:minEpisodesPerReference 40 .
+
+spec:knife_reference_object a cp:TaskObject ;
+    # Must match the task configuration's object_references key and the
+    # dataset column object_color.knife.
+    cp:name "knife" .
+
+# The phrase the task text uses when it refers to the object by its name
+# (already filled in from the evaluation file; leave it unchanged):
+# object_references["knife"]["name"] in the task configuration.
+spec:knife_by_name a cp:NameReference ;
+    cp:phrase "knife" .
+
+# The phrase the task text uses when it refers to the object by its color
+# (already filled in from the evaluation file; leave it unchanged):
+# object_references["knife"]["color"] in the task configuration.
+spec:knife_by_color a cp:ColorReference ;
+    cp:phrase "orange object" .
+# --- END OBJECT ---

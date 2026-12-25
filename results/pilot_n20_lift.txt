@@ -1,0 +1,27 @@
+pilot_aligned_centered_lift_n20.log
+  attempts 20   saved 19 (95%)   pass the evaluation rule 19 (95%)
+  saved although the evaluation would reject them: 0
+  fork  in its square 19   not lifted 1   lifted but outside 0
+  knife in its square 19   not lifted 1   lifted but outside 0
+  62 s per attempt including start-up
+
+pilot_aligned_centered_n20.log
+  attempts 20   saved 9 (45%)   pass the evaluation rule 9 (45%)
+  saved although the evaluation would reject them: 0
+  fork  in its square 19   not lifted 1   lifted but outside 0
+  knife in its square 10   not lifted 0   lifted but outside 10
+  62 s per attempt including start-up
+
+pilot_aligned_default_n20.log
+  attempts 20   saved 7 (35%)   pass the evaluation rule 7 (35%)
+  saved although the evaluation would reject them: 0
+  fork  in its square 9   not lifted 11   lifted but outside 0
+  knife in its square 8   not lifted 0   lifted but outside 12
+  62 s per attempt including start-up
+
+pilot_default_default_n20.log
+  attempts 20   saved 20 (100%)   pass the evaluation rule 20 (100%)
+  saved although the evaluation would reject them: 0
+  fork  in its square 20   not lifted 0   lifted but outside 0
+  knife in its square 20   not lifted 0   lifted but outside 0
+  69 s per attempt including start-up

@@ -51,6 +51,13 @@ parser.add_argument("--use_lerobot_recorder", action="store_true", help="Whether
 parser.add_argument("--lerobot_dataset_repo_id", type=str, default=None, help="Lerobot Dataset repository ID.")
 parser.add_argument("--lerobot_dataset_fps", type=int, default=60, help="Lerobot Dataset frames per second (one frame per env.step at 60 Hz).")
 
+parser.add_argument(
+    "--cutlery_script",
+    choices=("default", "centered"),
+    default=None,
+    help="Cutlery arrangement only: which demonstration script to run, whatever the task id's own one is.",
+)
+
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 
@@ -67,7 +74,10 @@ from isaaclab_tasks.utils import parse_env_cfg
 from leisaac.enhance.managers import EnhanceDatasetExportMode, StreamingRecorderManager
 
 from simulator.datagen.state_machine.cup_stacking import CupStackingStateMachine
-from simulator.datagen.state_machine.cutlery_arrangement import CutleryArrangementStateMachine
+from simulator.datagen.state_machine.cutlery_arrangement import (
+    CenteredCutleryArrangementStateMachine,
+    CutleryArrangementStateMachine,
+)
 from simulator.datagen.state_machine.toy_blocks_collection import ToyBlocksCollectionStateMachine
 
 # Maps gym task id → (StateMachineClass, device_type)
@@ -75,6 +85,7 @@ TASK_REGISTRY = {
     "HCIS-CupStacking-SingleArm-v0": (CupStackingStateMachine, "keyboard"),
     "HCIS-ToyBlocksCollection-SingleArm-v0": (ToyBlocksCollectionStateMachine, "keyboard"),
     "HCIS-CutleryArrangement-SingleArm-v0": (CutleryArrangementStateMachine, "keyboard"),
+    "HCIS-CutleryArrangement-Aligned-SingleArm-v0": (CenteredCutleryArrangementStateMachine, "keyboard"),
 }
 
 class RateLimiter:
@@ -217,6 +228,9 @@ def _on_episode_done(
         success_mask = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
     successes = success_mask.tolist()
     success = any(successes)
+    if hasattr(sm, "episode_report"):
+        for line in sm.episode_report(env):
+            print(f"DEMO {line}", flush=True)
 
     if env.num_envs == 1:
         print("Episode success!" if success else "Episode failed!")
@@ -272,6 +286,14 @@ def main():
             f"Task '{task_name}' is not registered in TASK_REGISTRY.\nAvailable tasks: {list(TASK_REGISTRY.keys())}"
         )
     SMClass, device = TASK_REGISTRY[task_name]
+    if args_cli.cutlery_script is not None:
+        if "CutleryArrangement" not in task_name:
+            raise ValueError("--cutlery_script only applies to the cutlery arrangement tasks.")
+        SMClass = {
+            "default": CutleryArrangementStateMachine,
+            "centered": CenteredCutleryArrangementStateMachine,
+        }[args_cli.cutlery_script]
+    print(f"Demonstration script: {SMClass.__name__}")
 
     output_dir = os.path.dirname(args_cli.dataset_file)
     output_file_name = os.path.splitext(os.path.basename(args_cli.dataset_file))[0]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 
 import torch
@@ -64,6 +65,14 @@ _PLACE_OFFSET = 0.10
 
 _SUCCESS_MAX_DIST_XY = 0.15
 
+# Success squares of the evaluation file: centres 12 cm beside the plate along x
+# (fork at -x, knife at +x), 10 cm wide.
+_SQUARE_SIDE: dict[str, float] = {"fork": -1.0, "knife": +1.0}
+_SQUARE_CENTER_X = 0.12
+_SQUARE_HALF_SIZE = 0.05
+# A held utensil sits a few centimetres from the hand; anything larger means the grasp missed.
+_MAX_HELD_OFFSET = 0.11
+
 _FRANKA_REST_JOINT_POS = {
     "panda_joint1": 0.0,
     "panda_joint2": -math.pi / 4.0,
@@ -119,6 +128,24 @@ def _yaw_from_quat_wxyz(quat_wxyz: torch.Tensor) -> torch.Tensor:
     return torch.atan2(siny_cosp, cosy_cosp)
 
 
+def _square_offsets(env) -> dict[str, torch.Tensor]:
+    """xy offset (num_envs, 2) of each utensil from the centre of its evaluation square."""
+    plate_xy = env.scene[_PLATE_NAME].data.root_pos_w[:, :2]
+    offsets = {}
+    for name, side in _SQUARE_SIDE.items():
+        offset = env.scene[name].data.root_pos_w[:, :2] - plate_xy
+        offset = offset.clone()
+        offset[:, 0] -= side * _SQUARE_CENTER_X
+        offsets[name] = offset
+    return offsets
+
+
+def _in_evaluation_squares(env) -> torch.Tensor:
+    """(num_envs,) bool: the success rule of ``eval/cutlery_arrangement_eval.py``."""
+    inside = [torch.all(torch.abs(offset) <= _SQUARE_HALF_SIZE, dim=1) for offset in _square_offsets(env).values()]
+    return torch.stack(inside).all(dim=0)
+
+
 def _find_body_index(robot, body_name: str) -> int:
     if hasattr(robot, "find_bodies"):
         body_ids, _ = robot.find_bodies(body_name)
@@ -157,8 +184,16 @@ class CutleryArrangementStateMachine(StateMachineBase):
     """
 
     MAX_STEPS: int = len(_PICK_ORDER) * sum(_PHASE_DURATIONS_PER_OBJECT) + 100
+    PICK_ORDER: tuple[str, ...] = _PICK_ORDER
+    PLACE_X_SIGNS: tuple[float, ...] = _PLACE_X_SIGNS
+    GRASP_RETREAT: dict[str, float] = _GRASP_RETREAT_PER_OBJECT
 
     def __init__(self) -> None:
+        self._start_pos: dict[str, torch.Tensor] = {}
+        self._max_z: dict[str, torch.Tensor] = {}
+        self._max_reach: dict[str, torch.Tensor] = {}
+        self._place_error: dict[str, torch.Tensor] = {}
+        self._grasp_anchor_w: torch.Tensor | None = None
         self._step_count: int = 0
         self._episode_done: bool = False
         self._ee_body_idx: int = -1
@@ -240,15 +275,15 @@ class CutleryArrangementStateMachine(StateMachineBase):
         device = env.device
         num_envs = env.num_envs
 
-        obj_name = _PICK_ORDER[self._current_object_idx]
-        x_sign = _PLACE_X_SIGNS[self._current_object_idx]
+        self._track_objects(env)
+        obj_name = self.PICK_ORDER[self._current_object_idx]
+        x_sign = self.PLACE_X_SIGNS[self._current_object_idx]
         obj_pos_w = env.scene[obj_name].data.root_pos_w.clone()
         obj_quat_w = env.scene[obj_name].data.root_quat_w.clone()
         plate_pos_w = env.scene[_PLATE_NAME].data.root_pos_w.clone()
         robot_root_pos_w = robot.data.root_pos_w.clone()
 
-        place_target_w = plate_pos_w.clone()
-        place_target_w[:, 0] += x_sign * _PLACE_OFFSET
+        place_target_w = self._place_target_w(robot, obj_pos_w, plate_pos_w, x_sign)
 
         if self._step_count == 0 and self._event == 0:
             self._initial_ee_pos_w = self._ee_pos_w(robot).clone()
@@ -267,8 +302,9 @@ class CutleryArrangementStateMachine(StateMachineBase):
         grasp_anchor_w = _retreat_xy_toward(
             obj_pos_w,
             robot_root_pos_w,
-            _GRASP_RETREAT_PER_OBJECT.get(obj_name, 0.0),
+            self.GRASP_RETREAT.get(obj_name, 0.0),
         )
+        self._grasp_anchor_w = grasp_anchor_w
 
         if phase_in_cycle == 0:
             target_pos_w, gripper_cmd = self._phase_move_above_object(obj_pos_w, num_envs, device)
@@ -285,7 +321,63 @@ class CutleryArrangementStateMachine(StateMachineBase):
         else:
             target_pos_w, gripper_cmd = self._phase_retreat(place_target_w, num_envs, device)
 
+        self._track_hand(robot, obj_name, phase_in_cycle, target_pos_w)
         return self._joint_position_franka_action(env, target_pos_w, target_quat_w, gripper_cmd)
+
+    def _place_target_w(self, robot, obj_pos_w, plate_pos_w, x_sign: float) -> torch.Tensor:
+        """Where the hand releases the current utensil (z is the plate's)."""
+        target = plate_pos_w.clone()
+        target[:, 0] += x_sign * _PLACE_OFFSET
+        return target
+
+    # ------------------------------------------------------------------
+    # Per-attempt report (does not influence the actions)
+    # ------------------------------------------------------------------
+
+    def _track_objects(self, env) -> None:
+        for name in _SQUARE_SIDE:
+            pos = env.scene[name].data.root_pos_w
+            if name not in self._start_pos:
+                self._start_pos[name] = (pos - env.scene.env_origins).clone()
+                self._max_z[name] = pos[:, 2].clone()
+            self._max_z[name] = torch.maximum(self._max_z[name], pos[:, 2])
+
+    def _track_hand(self, robot, obj_name: str, phase: int, target_pos_w: torch.Tensor) -> None:
+        """Furthest horizontal stretch while handling a utensil, and how far the hand is from the drop point."""
+        hand = self._ee_pos_w(robot)
+        reach = torch.linalg.norm(hand[:, :2] - robot.data.root_pos_w[:, :2], dim=1)
+        previous = self._max_reach.get(obj_name)
+        self._max_reach[obj_name] = reach.clone() if previous is None else torch.maximum(previous, reach)
+        if phase == 5:
+            self._place_error[obj_name] = torch.linalg.norm(hand[:, :2] - target_pos_w[:, :2], dim=1)
+
+    def episode_report(self, env) -> list[str]:
+        """One JSON line per env: where each utensil started, how high it was lifted and where it ended.
+
+        ``reach_cm`` is the hand's largest horizontal distance from the robot base while handling the
+        utensil; ``hand_err_cm`` is the hand's distance from the drop point when it opens.
+        """
+        offsets = _square_offsets(env)
+        saved = self.success_mask(env).tolist()
+        official = _in_evaluation_squares(env).tolist()
+        lines = []
+        for i in range(env.num_envs):
+            row = {"env": i, "saved": saved[i], "official": official[i]}
+            for name in _SQUARE_SIDE:
+                if name not in self._start_pos:
+                    continue
+                start = self._start_pos[name][i]
+                row[name] = {
+                    "start": [round(v, 4) for v in start[:2].tolist()],
+                    "lift_cm": round(100 * (self._max_z[name][i] - start[2] - env.scene.env_origins[i, 2]).item(), 1),
+                    "off_cm": [round(100 * v, 1) for v in offsets[name][i].tolist()],
+                }
+                if name in self._max_reach:
+                    row[name]["reach_cm"] = round(100 * self._max_reach[name][i].item(), 1)
+                if name in self._place_error:
+                    row[name]["hand_err_cm"] = round(100 * self._place_error[name][i].item(), 1)
+            lines.append(json.dumps(row))
+        return lines
 
     # ------------------------------------------------------------------
     # Phase helpers
@@ -367,6 +459,10 @@ class CutleryArrangementStateMachine(StateMachineBase):
         self._initial_ee_pos_w = None
         self._gripper_down_yaw_w = None
         self._gripper_down_yaw_offset_w = None
+        self._start_pos = {}
+        self._max_z = {}
+        self._max_reach = {}
+        self._place_error = {}
 
     # ------------------------------------------------------------------
     # IK / control helpers (same as CupStackingStateMachine)
@@ -484,3 +580,60 @@ class CutleryArrangementStateMachine(StateMachineBase):
     @property
     def task_object_names(self) -> tuple[str, ...]:
         return (_FORK_NAME, _KNIFE_NAME, _PLATE_NAME)
+
+
+class CenteredCutleryArrangementStateMachine(CutleryArrangementStateMachine):
+    """Fork first, both utensils centred in their evaluation squares, judged by the evaluation rule.
+
+    Differences from :class:`CutleryArrangementStateMachine`:
+
+    * The fork is moved before the knife. With the knife first, the knife is laid down where the
+      fork can still be lying in the evaluation's start area.
+    * The *utensil*, not the hand, is aimed at the centre of its square: the hand grasps a few
+      centimetres short of the utensil's origin, so the offset held at the end of the lift is subtracted.
+    * The hand hovers over the grasp point and lifts straight up from it. The default script aims at
+      the utensil's origin, which moves along with the hand, so the hand drifts outwards while it lifts;
+      a knife that starts far away takes the arm to full stretch.
+    * The knife is held by its handle, 8 cm nearer to the robot than its origin.
+    * An attempt counts as successful only if it passes the evaluation file's rule.
+    """
+
+    PICK_ORDER = (_FORK_NAME, _KNIFE_NAME)
+    PLACE_X_SIGNS = (_SQUARE_SIDE[_FORK_NAME], _SQUARE_SIDE[_KNIFE_NAME])
+    GRASP_RETREAT = {_FORK_NAME: 0.025, _KNIFE_NAME: 0.08}
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._held_offset_xy: torch.Tensor | None = None
+        self._lift_from_w: torch.Tensor | None = None
+
+    def _phase_move_above_object(self, obj_pos_w, num_envs, device):
+        return super()._phase_move_above_object(self._grasp_anchor_w, num_envs, device)
+
+    def _phase_grasp(self, obj_pos_w, num_envs, device):
+        if self._step_count == 0:
+            self._lift_from_w = obj_pos_w.clone()  # the grasp point, before the fingers touch the utensil
+        return super()._phase_grasp(obj_pos_w, num_envs, device)
+
+    def _phase_lift(self, obj_pos_w, num_envs, device):
+        return super()._phase_lift(self._lift_from_w, num_envs, device)
+
+    def success_mask(self, env) -> torch.Tensor:
+        return _in_evaluation_squares(env)
+
+    def _place_target_w(self, robot, obj_pos_w, plate_pos_w, x_sign: float) -> torch.Tensor:
+        target = plate_pos_w.clone()
+        target[:, 0] += x_sign * _SQUARE_CENTER_X
+        phase = self._event % _PHASES_PER_OBJECT
+        if phase == 4 and self._step_count == 0:
+            held = obj_pos_w[:, :2] - self._ee_pos_w(robot)[:, :2]
+            missed = torch.linalg.norm(held, dim=1, keepdim=True) > _MAX_HELD_OFFSET
+            self._held_offset_xy = torch.where(missed, torch.zeros_like(held), held)
+        if phase >= 4 and self._held_offset_xy is not None:
+            target[:, :2] -= self._held_offset_xy
+        return target
+
+    def reset(self) -> None:
+        super().reset()
+        self._held_offset_xy = None
+        self._lift_from_w = None
