@@ -1,0 +1,217 @@
+cat: '/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor': No such file or directory
+Loading user config located at: '/home/glows/physical-ai26-course-project/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/glows/physical-ai26-course-project/.venv-sim/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261226_031332.log
+2026-12-26T03:13:32Z [152ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T03:13:32Z [152ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T03:13:32Z [162ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.126.09    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4090          | Yes: 0 |     | 24810   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 745fa9bb.. |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: 24.04.1 LTS (Noble Numbat) ubuntu, Version: 24.04.1, Kernel: 6.8.0-49-generic
+| Processor: Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz
+| Cores: 10 | Logical Cores: 10
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 50190 | Free Memory: 47953
+| Total Page/Swap (MB): 4095 | Free Page/Swap: 4095
+|---------------------------------------------------------------------------------------------|
+2026-12-26T03:13:33Z [838ms] [Warning] [gpu.foundation.plugin] PCIe link width current (8) and maximum (16) for device 0 don't match.
+2026-12-26T03:13:34Z [1,625ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T03:13:34Z [1,625ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T03:13:34Z [1,640ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T03:13:34Z [1,640ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T03:13:34Z [1,650ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T03:13:34Z [1,650ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T03:13:34Z [1,659ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T03:13:34Z [1,659ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T03:13:34Z [1,660ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T03:13:34Z [1,660ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-26T03:13:34Z [1,661ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-26T03:13:34Z [1,661ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+[INFO][AppLauncher]: Using device: cuda
+[INFO][AppLauncher]: Loading experience file: /home/glows/physical-ai26-course-project/dependencies/IsaacLab/apps/isaaclab.python.headless.rendering.kit
+[INFO]: Parsing configuration from: _physicalai_external_task_5ef8cb6c2faf4b4c89cfa09aefd706dd:CutleryArrangementEnvCfg
+[rollout] seed = 42
+[rollout] episode_length_s = 40
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-12-26_03-13-47.log[0m
+[36m======================================================================================[0m
+
+[33m03:13:47 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.016666666666666666
+	Rendering step-size   : 0.016666666666666666
+	Environment step-size : 0.016666666666666666
+[33m03:13:48 [prims.py] WARNING: Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/Scene/plate'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: [][0m
+[33m03:13:48 [prims.py] WARNING: Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/Scene/knife'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: [][0m
+[33m03:13:49 [prims.py] WARNING: Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/Scene/fork'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: [][0m
+2026-12-26T03:13:34Z [1,883ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-26T03:13:34Z [2,214ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-26T03:13:34Z [2,225ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-26T03:13:37Z [5,121ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-26T03:13:37Z [5,242ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-12-26T03:13:37Z [5,242ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-12-26T03:13:37Z [5,243ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-26T03:13:41Z [9,349ms] [Warning] [omni.fabric.plugin] Warning: attribute viewportHandle not found for bucket id 7
+
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0000/SM_Clutter_0071_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0001/SM_Clutter_0072_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0002/SM_Clutter_0073_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0003/SM_Clutter_0074_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0004/SM_Clutter_0078_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0005/SM_Clutter_0076_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0006/SM_Clutter_0080_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0007/SM_Clutter_0079_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0008/SM_Clutter_0075_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:49Z [16,981ms] [Warning] [omni.physx.plugin] Prim (/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0009/SM_Clutter_0077_Part_0000) belongs to a mesh merge collision and also standalone collision.
+2026-12-26T03:13:50Z [18,108ms] [Warning] [rtx.neuraylib.plugin] [MDLC:COMPILER]   1.0   MDLC   comp warn : file:/home/glows/physical-ai26-course-project/packages/simulator/assets/scenes/dining_table_0000/Materials/M_BaseMaterial.mdl(278,8): C350 unused let temporary 'SurfaceThickness_mdl'
+2026-12-26T03:13:53Z [20,657ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0009/SM_Clutter_0077_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 756 in faceVarying primvars
+2026-12-26T03:13:53Z [20,657ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0009/SM_Clutter_0077_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 756 in faceVarying primvars
+2026-12-26T03:13:53Z [20,657ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0008/SM_Clutter_0075_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 1293 in faceVarying primvars
+2026-12-26T03:13:53Z [20,657ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0008/SM_Clutter_0075_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 1293 in faceVarying primvars
+2026-12-26T03:13:53Z [20,657ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0007/SM_Clutter_0079_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 11118 in faceVarying primvars
+2026-12-26T03:13:53Z [20,657ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0007/SM_Clutter_0079_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 11118 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0006/SM_Clutter_0080_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 1287 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0006/SM_Clutter_0080_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 1287 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0005/SM_Clutter_0076_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 756 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0005/SM_Clutter_0076_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 756 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0004/SM_Clutter_0078_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 8226 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0004/SM_Clutter_0078_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 8226 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0003/SM_Clutter_0074_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 768 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0003/SM_Clutter_0074_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 768 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0002/SM_Clutter_0073_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 84 in faceVarying primvars
+2026-12-26T03:13:53Z [20,658ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0002/SM_Clutter_0073_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 84 in faceVarying primvars
+[INFO]: Time taken for scene creation : 1.626729 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 15.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 4.836193 seconds
+[INFO] Command Manager:  <CommandManager> contains 0 active terms.
++------------------------+
+|  Active Command Terms  |
++--------+-------+-------+
+| Index  | Name  |  Type |
++--------+-------+-------+
++--------+-------+-------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++---------+---------------------------+
+|  Index  | Name                      |
++---------+---------------------------+
+|    0    | reset_all                 |
+|    1    | domain_randomize_0        |
+|    2    | domain_randomize_1        |
+|    3    | domain_randomize_2        |
++---------+---------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++------------------------------------+
+|   Active Action Terms (shape: 8)   |
++-------+----------------+-----------+
+| Index | Name           | Dimension |
++-------+----------------+-----------+
+|   0   | arm_action     |         7 |
+|   1   | gripper_action |         1 |
++-------+----------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++-----------------------------------------------+
+|  Active Observation Terms in Group: 'policy'  |
++--------+--------------------+-----------------+
+| Index  | Name               |      Shape      |
++--------+--------------------+-----------------+
+|   0    | joint_pos          |       (9,)      |
+|   1    | joint_vel          |       (9,)      |
+|   2    | joint_pos_rel      |       (9,)      |
+|   3    | joint_vel_rel      |       (9,)      |
+|   4    | actions            |       (8,)      |
+|   5    | wrist              |  (480, 640, 3)  |
+|   6    | front              |  (480, 640, 3)  |
+|   7    | joint_pos_target   |       (9,)      |
++--------+--------------------+-----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++-----------------------------+
+|   Active Termination Terms  |
++-------+----------+----------+
+| Index | Name     | Time Out |
++-------+----------+----------+
+|   0   | time_out |   True   |
+|   1   | success  |  False   |
++-------+----------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+[rollout] warming up renderer (20 app updates)...
+[rollout] resetting environment...
+[rollout] per-episode log: outputs/rollout/20261226-031354.jsonl
+[rollout] env.reset() returned
+[rollout] camera_infos = {'wrist': (480, 640), 'front': (480, 640)}; loading policy...
+Loading local LeRobot policy 'act' from outputs/train/act_cutlery_r1_default/checkpoints/last/pretrained_model...
+Loading weights from local directory
+[SyncPolicy] chunk_size=100, n_action_steps=100
+Local LeRobot policy is ready.
+Viewports docked: [Viewport (Persp)] | [Viewport 2 (Camera)]
+[Evaluation] Evaluating episodes 1-1 across 1 parallel env(s)...
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.000 [0/1]
+[Evaluation] Evaluating episodes 2-2 across 1 parallel env(s)...
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.000 [0/2]
+[Evaluation] Evaluating episodes 3-3 across 1 parallel env(s)...
+[Evaluation] round done: 0/1 succeeded; cumulative success rate: 0.000 [0/3]
+[Evaluation] Final success rate: 0.000  [0/3]
+[rollout] per-episode log written to outputs/rollout/20261226-031354.jsonl; compare it with your dataset's store: uv run python scripts/store.py compare --store stores/<repo_name> --spec <your spec>.ttl --rollout-log outputs/rollout/20261226-031354.jsonl
+2026-12-26T03:13:53Z [20,659ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0001/SM_Clutter_0072_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 84 in faceVarying primvars
+2026-12-26T03:13:53Z [20,659ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0001/SM_Clutter_0072_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 84 in faceVarying primvars
+2026-12-26T03:13:53Z [20,659ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0000/SM_Clutter_0071_Part_0000' has corrupted data in primvar 'displayOpacity': buffer size 1 doesn't match expected size 768 in faceVarying primvars
+2026-12-26T03:13:53Z [20,659ms] [Warning] [omni.hydra] Mesh '/World/envs/env_0/Scene/diningtable/Meshes/dining_table_0000/mesh_0000/SM_Clutter_0071_Part_0000' has corrupted data in primvar 'displayColor': buffer size 1 doesn't match expected size 768 in faceVarying primvars
+2026-12-26T03:13:53Z [20,704ms] [Warning] [rtx.postprocessing.plugin] DLSS increasing input dimensions: Render resolution of (371, 278) is below minimal input resolution of 300.
+2026-12-26T03:13:56Z [23,725ms] [Warning] [carb] Client gpu.foundation.plugin has acquired [gpu::unstable::IMemoryBudgetManagerFactory v0.1] 100 times. Consider accessing this interface with carb::getCachedInterface() (Performance warning)

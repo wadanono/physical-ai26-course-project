@@ -1,0 +1,116 @@
+Uninstalled 2 packages in 2ms
+Installed 2 packages in 2ms
+Store   : stores/cutlery_r1_default
+Spec    : object_pose
+Rollout : rollout_cutlery_r1_default_seed42  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 0 succeeded
+
+[fork] your area x=7.000..7.100 y=3.000..3.100, cell 0.03333 x 0.03333, 3x3 cells, >= 5 episodes each
+  covered: 0/9 sampled cells, 0/50 runs (0%)
+  success: 0/0 covered vs 0/50 not covered
+
+[knife] your area x=6.900..7.000 y=3.100..3.200, cell 0.03333 x 0.03333, 3x3 cells, >= 5 episodes each
+  covered: 0/9 sampled cells, 0/50 runs (0%)
+  success: 0/0 covered vs 0/50 not covered
+
+In distribution (covered on every axis: object_pose): 0/50 runs (0%)
+  success 0/0 in distribution vs 0/50 outside
+
+Record more episodes here (90 more at least; cells with failed rollout runs first):
+  fork cell (i=0, j=0) x=[7.000, 7.033] y=[3.000, 3.033] centre (7.017, 3.017): has 0, needs 5 more; 8 rollout run(s) started here, 8 failed
+  fork cell (i=2, j=2) x=[7.067, 7.100] y=[3.067, 3.100] centre (7.083, 3.083): has 0, needs 5 more; 8 rollout run(s) started here, 8 failed
+  knife cell (i=0, j=0) x=[6.900, 6.933] y=[3.100, 3.133] centre (6.917, 3.117): has 0, needs 5 more; 8 rollout run(s) started here, 8 failed
+  knife cell (i=0, j=2) x=[6.900, 6.933] y=[3.167, 3.200] centre (6.917, 3.183): has 0, needs 5 more; 8 rollout run(s) started here, 8 failed
+  fork cell (i=0, j=1) x=[7.000, 7.033] y=[3.033, 3.067] centre (7.017, 3.050): has 0, needs 5 more; 7 rollout run(s) started here, 7 failed
+  fork cell (i=2, j=0) x=[7.067, 7.100] y=[3.000, 3.033] centre (7.083, 3.017): has 0, needs 5 more; 6 rollout run(s) started here, 6 failed
+  knife cell (i=2, j=0) x=[6.967, 7.000] y=[3.100, 3.133] centre (6.983, 3.117): has 0, needs 5 more; 6 rollout run(s) started here, 6 failed
+  knife cell (i=0, j=1) x=[6.900, 6.933] y=[3.133, 3.167] centre (6.917, 3.150): has 0, needs 5 more; 6 rollout run(s) started here, 6 failed
+  knife cell (i=2, j=1) x=[6.967, 7.000] y=[3.133, 3.167] centre (6.983, 3.150): has 0, needs 5 more; 6 rollout run(s) started here, 6 failed
+  fork cell (i=1, j=1) x=[7.033, 7.067] y=[3.033, 3.067] centre (7.050, 3.050): has 0, needs 5 more; 5 rollout run(s) started here, 5 failed
+  fork cell (i=1, j=2) x=[7.033, 7.067] y=[3.067, 3.100] centre (7.050, 3.083): has 0, needs 5 more; 5 rollout run(s) started here, 5 failed
+  knife cell (i=2, j=2) x=[6.967, 7.000] y=[3.167, 3.200] centre (6.983, 3.183): has 0, needs 5 more; 5 rollout run(s) started here, 5 failed
+  fork cell (i=1, j=0) x=[7.033, 7.067] y=[3.000, 3.033] centre (7.050, 3.017): has 0, needs 5 more; 4 rollout run(s) started here, 4 failed
+  fork cell (i=2, j=1) x=[7.067, 7.100] y=[3.033, 3.067] centre (7.083, 3.050): has 0, needs 5 more; 4 rollout run(s) started here, 4 failed
+          ... and 5 more hint lines (all of them are in findings/*.ttl in the store)
+WARNING   'fork': 9 of 9 sampled cell(s) are not covered by the dataset (50 run(s), 50 failed)  [fork/cell/(0, 0), fork/cell/(1, 0), fork/cell/(2, 0) (+6 more)]
+WARNING   'knife': 9 of 9 sampled cell(s) are not covered by the dataset (50 run(s), 50 failed)  [knife/cell/(0, 0), knife/cell/(1, 0), knife/cell/(2, 0) (+6 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/cutlery_r1_default
+Spec    : image_augmentation
+Rollout : rollout_cutlery_r1_default_seed42  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 0 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 7/50 runs (14%)
+  success: 0/7 covered vs 0/43 not covered
+
+In distribution (covered on every axis: image_augmentation): 7/50 runs (14%)
+  success 0/7 in distribution vs 0/43 outside
+
+Lighting: where to record more episodes:
+  rect_light: record more episodes with intensity 4333.33..6166.67 and 3000..4166.67 K (has 0, needs 5; 12 run(s), 12 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 3000..4166.67 K (has 0, needs 5; 6 run(s), 6 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 4166.67..5333.33 K (has 0, needs 5; 6 run(s), 6 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 3000..4166.67 K (has 0, needs 5; 5 run(s), 5 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 4166.67..5333.33 K (has 0, needs 5; 5 run(s), 5 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 5333.33..6500 K (has 0, needs 5; 4 run(s), 4 failed)
+  rect_light: record more episodes with intensity 4333.33..6166.67 and 4166.67..5333.33 K (has 2, needs 5; 3 run(s), 3 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 5333.33..6500 K (has 0, needs 5; 2 run(s), 2 failed)
+
+WARNING   'rect_light': 43 run(s) started with lighting the dataset does not cover (43 failed)  [rect_light/cell/(1, 0), rect_light/cell/(0, 1), rect_light/cell/(0, 0) (+5 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/cutlery_r1_default
+Spec    : object_property
+Rollout : rollout_cutlery_r1_default_seed42  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 0 succeeded
+
+[fork] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "fork" (name)                   60 / 40   seen    0/24
+  "pink object" (color)            0 / 40   unseen  0/26
+  (unrecognized)                            -       0/0
+  covered: 24/50 runs (48%)
+  success: 0/24 seen vs 0/26 unseen or unrecognized references
+
+[knife] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "knife" (name)                  60 / 40   seen    0/24
+  "orange object" (color)          0 / 40   unseen  0/26
+  (unrecognized)                            -       0/0
+  covered: 24/50 runs (48%)
+  success: 0/24 seen vs 0/26 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 24/50 runs (48%)
+  success 0/24 in distribution vs 0/26 outside
+
+Object Properties: what to record next:
+  fork: record more episodes whose task text says "pink object" (color) (has 0, needs 40; raise its form in reference_weights)
+  knife: record more episodes whose task text says "orange object" (color) (has 0, needs 40; raise its form in reference_weights)
+
+WARNING   'fork': 26 run(s) used an unseen reference, with fewer dataset episodes than needed ("pink object" (color): 0/40)  [fork]
+WARNING   'knife': 26 run(s) used an unseen reference, with fewer dataset episodes than needed ("orange object" (color): 0/40)  [knife]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : rollout_cutlery_r1_default_seed42
+Specs   : object_pose, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 0/50 runs (0%)
+  success 0/0 in distribution vs 0/50 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+
+Findings written to stores/cutlery_r1_default/findings/
+Figures written to stores/cutlery_r1_default/figures/compare/ (3):
+  stores/cutlery_r1_default/figures/compare/object_pose__rollout_cutlery_r1_default_seed42__fork.png
+  stores/cutlery_r1_default/figures/compare/object_pose__rollout_cutlery_r1_default_seed42__knife.png
+  stores/cutlery_r1_default/figures/compare/image_augmentation__rollout_cutlery_r1_default_seed42__rect_light.png

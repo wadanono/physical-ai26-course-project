@@ -1,0 +1,57 @@
+Uninstalled 2 packages in 2ms
+Installed 2 packages in 3ms
+Store   : stores/cutlery_r2_aligned
+Spec    : object_pose  (/home/glows/physical-ai26-course-project/my_specs/object_pose.ttl)
+Episodes: 192
+
+[fork] x=7.000..7.100  y=3.000..3.100  covered 9/9 cells (>= 5 each)
+
+[knife] x=6.900..7.000  y=3.100..3.200  covered 9/9 cells (>= 5 each)
+
+WARNING   Episode 100: initial position of 'fork' at (7.062405, 2.991362) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 101: initial position of 'fork' at (7.061671, 2.990473) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 102: initial position of 'fork' at (6.992291, 3.030961) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 102: initial position of 'knife' at (6.933708, 3.208711) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 103: initial position of 'fork' at (7.033548, 3.103209) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 103: initial position of 'knife' at (6.891323, 3.100343) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 104: initial position of 'knife' at (7.003657, 3.166206) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 108: initial position of 'knife' at (6.892569, 3.175583) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 10: initial position of 'fork' at (7.054169, 2.995019) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+WARNING   Episode 10: initial position of 'knife' at (7.005336, 3.205342) is outside the required area; it does not count toward coverage  [cutlery_r2_aligned]
+          ... and 113 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/cutlery_r2_aligned
+Spec    : image_augmentation  (/home/glows/physical-ai26-course-project/my_specs/image_augmentation.ttl)
+Episodes: 192
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 9/9 cells (>= 5 each)
+
+
+RESULT: coverage spec met
+
+================================================================================
+
+Store   : stores/cutlery_r2_aligned
+Spec    : object_property  (/home/glows/physical-ai26-course-project/my_specs/object_property.ttl)
+Episodes: 192
+
+[fork] 2/2 references seen (episodes >= needed); color (1.87, 0.4, 1.88)
+  "fork" (name)                   92 / 40  
+  "pink object" (color)          100 / 40  
+
+[knife] 2/2 references seen (episodes >= needed); color (2, 0.4, 0)
+  "knife" (name)                  92 / 40  
+  "orange object" (color)        100 / 40  
+
+
+RESULT: coverage spec met
+
+Findings written to stores/cutlery_r2_aligned/findings/
+Figures written to stores/cutlery_r2_aligned/figures/ (3):
+  stores/cutlery_r2_aligned/figures/object_pose__fork.png
+  stores/cutlery_r2_aligned/figures/object_pose__knife.png
+  stores/cutlery_r2_aligned/figures/image_augmentation__rect_light.png

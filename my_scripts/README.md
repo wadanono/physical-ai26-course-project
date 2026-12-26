@@ -35,6 +35,7 @@ bash my_scripts/run.sh verify  <名稱>
 bash my_scripts/run.sh train   <名稱> <步數>
 bash my_scripts/run.sh eval    <名稱> <次數> <種子>
 bash my_scripts/run.sh compare <名稱> <種子>
+bash my_scripts/run.sh frames  <名稱> 3 <種子>   # 報告用的操作截圖
 ```
 每輪用不同名稱，舊結果不會被覆蓋。
 

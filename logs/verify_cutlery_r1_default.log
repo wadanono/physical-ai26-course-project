@@ -1,0 +1,78 @@
+Uninstalled 2 packages in 1ms
+Installed 2 packages in 2ms
+Store   : stores/cutlery_r1_default
+Spec    : object_pose  (/home/glows/physical-ai26-course-project/my_specs/object_pose.ttl)
+Episodes: 60
+
+[fork] x=7.000..7.100  y=3.000..3.100  covered 0/9 cells (>= 5 each)
+
+[knife] x=6.900..7.000  y=3.100..3.200  covered 0/9 cells (>= 5 each)
+
+VIOLATION 'fork' cell (i=0, j=0) x=[7, 7.033333] y=[3, 3.033333] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/0]
+VIOLATION 'fork' cell (i=0, j=1) x=[7, 7.033333] y=[3.033333, 3.066667] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/3]
+VIOLATION 'fork' cell (i=0, j=2) x=[7, 7.033333] y=[3.066667, 3.1] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/6]
+VIOLATION 'fork' cell (i=1, j=0) x=[7.033333, 7.066667] y=[3, 3.033333] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/1]
+VIOLATION 'fork' cell (i=1, j=1) x=[7.033333, 7.066667] y=[3.033333, 3.066667] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/4]
+VIOLATION 'fork' cell (i=1, j=2) x=[7.033333, 7.066667] y=[3.066667, 3.1] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/7]
+VIOLATION 'fork' cell (i=2, j=0) x=[7.066667, 7.1] y=[3, 3.033333] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/2]
+VIOLATION 'fork' cell (i=2, j=1) x=[7.066667, 7.1] y=[3.033333, 3.066667] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/5]
+VIOLATION 'fork' cell (i=2, j=2) x=[7.066667, 7.1] y=[3.066667, 3.1] has 0 episode(s); needs at least 5  [spec/object_pose/fork_grid/cell/8]
+VIOLATION 'knife' cell (i=0, j=0) x=[6.9, 6.933333] y=[3.1, 3.133333] has 0 episode(s); needs at least 5  [spec/object_pose/knife_grid/cell/0]
+          ... and 8 more VIOLATION lines (all of them are in findings/*.ttl in the store)
+WARNING   Episode 0: initial position of 'fork' at (7.125172, 3.032627) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 0: initial position of 'knife' at (6.848294, 3.011051) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 10: initial position of 'fork' at (7.142446, 3.027816) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 10: initial position of 'knife' at (6.81101, 3.046521) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 11: initial position of 'fork' at (7.129088, 3.038601) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 11: initial position of 'knife' at (6.791491, 3.091624) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 12: initial position of 'fork' at (7.123161, 3.047309) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 12: initial position of 'knife' at (6.846899, 3.098695) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 13: initial position of 'fork' at (7.143621, 3.021089) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+WARNING   Episode 13: initial position of 'knife' at (6.840956, 3.076648) is outside the required area; it does not count toward coverage  [cutlery_r1_default]
+          ... and 110 more WARNING lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/cutlery_r1_default
+Spec    : image_augmentation  (/home/glows/physical-ai26-course-project/my_specs/image_augmentation.ttl)
+Episodes: 60
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 1/9 cells (>= 5 each)
+
+VIOLATION 'rect_light' cell (i=0, j=0) intensity=[2500, 4333.33] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/0]
+VIOLATION 'rect_light' cell (i=1, j=0) intensity=[4333.33, 6166.67] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/1]
+VIOLATION 'rect_light' cell (i=2, j=0) intensity=[6166.67, 8000] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/2]
+VIOLATION 'rect_light' cell (i=0, j=1) intensity=[2500, 4333.33] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/3]
+VIOLATION 'rect_light' cell (i=1, j=1) intensity=[4333.33, 6166.67] temperature=[4166.67, 5333.33] K has 2 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/4]
+VIOLATION 'rect_light' cell (i=2, j=1) intensity=[6166.67, 8000] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/5]
+VIOLATION 'rect_light' cell (i=0, j=2) intensity=[2500, 4333.33] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/6]
+VIOLATION 'rect_light' cell (i=2, j=2) intensity=[6166.67, 8000] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 5  [spec/image_augmentation/rect_light_requirement/cell/8]
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : stores/cutlery_r1_default
+Spec    : object_property  (/home/glows/physical-ai26-course-project/my_specs/object_property.ttl)
+Episodes: 60
+
+[fork] 1/2 references seen (episodes >= needed); color (1.87, 0.4, 1.88)
+  "fork" (name)                   60 / 40  
+  "pink object" (color)            0 / 40    unseen
+
+[knife] 1/2 references seen (episodes >= needed); color (2, 0.4, 0)
+  "knife" (name)                  60 / 40  
+  "orange object" (color)          0 / 40    unseen
+
+VIOLATION 'fork' reference "pink object" (color) is used by 0 episode(s); needs at least 40  [spec/object_property/fork_by_color]
+VIOLATION 'knife' reference "orange object" (color) is used by 0 episode(s); needs at least 40  [spec/object_property/knife_by_color]
+
+RESULT: coverage spec NOT met
+
+Findings written to stores/cutlery_r1_default/findings/
+Figures written to stores/cutlery_r1_default/figures/ (3):
+  stores/cutlery_r1_default/figures/object_pose__fork.png
+  stores/cutlery_r1_default/figures/object_pose__knife.png
+  stores/cutlery_r1_default/figures/image_augmentation__rect_light.png

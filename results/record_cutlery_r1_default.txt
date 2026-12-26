@@ -1,0 +1,6 @@
+record_cutlery_r1_default.log
+  attempts 60   saved 60 (100%)   pass the evaluation rule 60 (100%)
+  saved although the evaluation would reject them: 0
+  fork  in its square 60   not lifted 0   lifted but outside 0
+  knife in its square 60   not lifted 0   lifted but outside 0
+  118 s per attempt including start-up

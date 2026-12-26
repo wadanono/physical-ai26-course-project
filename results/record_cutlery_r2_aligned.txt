@@ -1,0 +1,6 @@
+record_cutlery_r2_aligned.log
+  attempts 200   saved 192 (96%)   pass the evaluation rule 192 (96%)
+  saved although the evaluation would reject them: 0
+  fork  in its square 193   not lifted 6   lifted but outside 1
+  knife in its square 193   not lifted 6   lifted but outside 1
+  202 s per attempt including start-up

@@ -9,6 +9,7 @@
 #   bash my_scripts/run.sh verify <name>                 coverage report and figures
 #   bash my_scripts/run.sh train  <name> <steps>         ACT
 #   bash my_scripts/run.sh eval   <name> <rounds> <seed>
+#   bash my_scripts/run.sh frames  <name> <rounds> <seed>    pictures of the policy at work, for the report
 #   bash my_scripts/run.sh compare <name> <seed>         success inside / outside the dataset's coverage
 #   bash my_scripts/run.sh upload <name>                 dataset and policy to the Hugging Face Hub
 #   bash my_scripts/run.sh pack                          small zip of logs and figures (no videos, no weights)
@@ -119,6 +120,15 @@ eval)
     [ -n "$new" ] || die "rollout wrote no log"
     cp "$new" "$out"; echo "Saved $out"
     ;;
+frames)
+    need $# 3; name=$1; rounds=$2; seed=$3
+    ckpt="outputs/train/act_$name/checkpoints/last/pretrained_model"
+    [ -d "$ckpt" ] || die "no checkpoint at $ckpt"
+    export FRAMES_DIR="results/frames_$name"; fresh "$FRAMES_DIR"
+    sim python my_scripts/rollout_frames.py --task="$EVAL_FILE" --policy_type=lerobot-act --policy_checkpoint_path="$ckpt" \
+        --device=cuda --enable_cameras --headless --eval_rounds="$rounds" --seed="$seed" --num_envs=1 2>&1 | tee "logs/frames_${name}.log"
+    echo "Pictures: $(find "$FRAMES_DIR" -name '*.jpg' | wc -l) in $FRAMES_DIR"
+    ;;
 compare)
     need $# 2; name=$1; seed=$2; log="logs/rollout_${name}_seed${seed}.jsonl"
     [ -f "$log" ] || die "no $log; run eval first"
@@ -135,5 +145,5 @@ pack)
     out="cutlery_results_$(date +%m%d_%H%M).zip"
     zip -qr "$out" logs results my_specs; ls -lh "$out"
     ;;
-*) sed -n 2,16p my_scripts/run.sh ;;
+*) sed -n 2,17p my_scripts/run.sh ;;
 esac
