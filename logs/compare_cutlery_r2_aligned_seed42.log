@@ -1,0 +1,81 @@
+Uninstalled 2 packages in 13ms
+Installed 2 packages in 11ms
+Store   : stores/cutlery_r2_aligned
+Spec    : object_pose
+Rollout : rollout_cutlery_r2_aligned_seed42  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 50 succeeded
+
+[fork] your area x=7.000..7.100 y=3.000..3.100, cell 0.03333 x 0.03333, 3x3 cells, >= 5 episodes each
+  covered: 9/9 sampled cells, 50/50 runs (100%)
+  success: 50/50 covered vs 0/0 not covered
+
+[knife] your area x=6.900..7.000 y=3.100..3.200, cell 0.03333 x 0.03333, 3x3 cells, >= 5 episodes each
+  covered: 9/9 sampled cells, 50/50 runs (100%)
+  success: 50/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: object_pose): 50/50 runs (100%)
+  success 50/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/cutlery_r2_aligned
+Spec    : image_augmentation
+Rollout : rollout_cutlery_r2_aligned_seed42  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 50 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 5 episodes each
+  covered: 50/50 runs (100%)
+  success: 50/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 50/50 runs (100%)
+  success 50/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/cutlery_r2_aligned
+Spec    : object_property
+Rollout : rollout_cutlery_r2_aligned_seed42  (eval/cutlery_arrangement_eval.py, seed 42)
+Runs    : 50 finished, 50 succeeded
+
+[fork] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "fork" (name)                   92 / 40   seen    24/24
+  "pink object" (color)          100 / 40   seen    26/26
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 50/50 seen vs 0/0 unseen or unrecognized references
+
+[knife] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "knife" (name)                  92 / 40   seen    24/24
+  "orange object" (color)        100 / 40   seen    26/26
+  (unrecognized)                            -       0/0
+  covered: 50/50 runs (100%)
+  success: 50/50 seen vs 0/0 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 50/50 runs (100%)
+  success 50/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : rollout_cutlery_r2_aligned_seed42
+Specs   : object_pose, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 50/50 runs (100%)
+  success 50/50 in distribution vs 0/0 outside
+
+RESULT: the dataset covers every rollout run on every axis
+
+Findings written to stores/cutlery_r2_aligned/findings/
+Figures written to stores/cutlery_r2_aligned/figures/compare/ (3):
+  stores/cutlery_r2_aligned/figures/compare/object_pose__rollout_cutlery_r2_aligned_seed42__fork.png
+  stores/cutlery_r2_aligned/figures/compare/object_pose__rollout_cutlery_r2_aligned_seed42__knife.png
+  stores/cutlery_r2_aligned/figures/compare/image_augmentation__rollout_cutlery_r2_aligned_seed42__rect_light.png
